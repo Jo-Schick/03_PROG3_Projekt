@@ -1,10 +1,31 @@
+/*
+ * Copyright (c) 2026 Jonas Schick
+ * Hochschule Osnabrück – Fakultät Ingenieurwissenschaften und Informatik
+ *
+ * Projekt: Habity – Habit Tracker für Android
+ *
+ * Diese Datei ist Teil der schriftlichen Projektarbeit im Modul
+ * „Programmierung 3 (MI)“.
+ */
+
 package de.hsos.prog3.habity.domain;
 
 import de.hsos.prog3.habity.R;
 
 public enum HabitIcon {
 
-    BLANK(R.drawable.ic_habit_blank), BIKE(R.drawable.ic_habit_bike), CLEANING(R.drawable.ic_habit_cleaning), FORK_SPOON(R.drawable.ic_habit_fork_spoon), LAPTOP(R.drawable.ic_habit_laptop), MEDICATION(R.drawable.ic_habit_medication), MONEY(R.drawable.ic_habit_money), READING(R.drawable.ic_habit_reading), STEPS(R.drawable.ic_habit_steps), STYLUS(R.drawable.ic_habit_stylus_note), TRASH(R.drawable.ic_habit_trash), WATER(R.drawable.ic_habit_water);
+    BLANK(R.drawable.ic_habit_blank),
+    BIKE(R.drawable.ic_habit_bike),
+    CLEANING(R.drawable.ic_habit_cleaning),
+    FORK_SPOON(R.drawable.ic_habit_fork_spoon),
+    LAPTOP(R.drawable.ic_habit_laptop),
+    MEDICATION(R.drawable.ic_habit_medication),
+    MONEY(R.drawable.ic_habit_money),
+    READING(R.drawable.ic_habit_reading),
+    STEPS(R.drawable.ic_habit_steps),
+    STYLUS(R.drawable.ic_habit_stylus_note),
+    TRASH(R.drawable.ic_habit_trash),
+    WATER(R.drawable.ic_habit_water);
 
     private final int resId;
 

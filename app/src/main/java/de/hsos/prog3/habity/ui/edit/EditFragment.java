@@ -1,7 +1,15 @@
+/*
+ * Copyright (c) 2026 Jonas Schick
+ * Hochschule Osnabrück – Fakultät Ingenieurwissenschaften und Informatik
+ *
+ * Projekt: Habity – Habit Tracker für Android
+ *
+ * Diese Datei ist Teil der schriftlichen Projektarbeit im Modul
+ * „Programmierung 3 (MI)“.
+ */
+
 package de.hsos.prog3.habity.ui.edit;
 
-import android.graphics.Color;
-import android.graphics.drawable.GradientDrawable;
 import android.os.Bundle;
 import android.text.TextUtils;
 import android.view.LayoutInflater;
@@ -9,8 +17,6 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.EditText;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
@@ -24,7 +30,6 @@ import de.hsos.prog3.habity.domain.HabitColor;
 import de.hsos.prog3.habity.domain.HabitIcon;
 import de.hsos.prog3.habity.ui.components.ColorPickerView;
 import de.hsos.prog3.habity.ui.components.IconPickerView;
-import de.hsos.prog3.habity.util.UiUtil;
 
 public class EditFragment extends Fragment {
 

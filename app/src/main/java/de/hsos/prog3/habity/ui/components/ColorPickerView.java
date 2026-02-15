@@ -1,3 +1,13 @@
+/*
+ * Copyright (c) 2026 Jonas Schick
+ * Hochschule Osnabrück – Fakultät Ingenieurwissenschaften und Informatik
+ *
+ * Projekt: Habity – Habit Tracker für Android
+ *
+ * Diese Datei ist Teil der schriftlichen Projektarbeit im Modul
+ * „Programmierung 3 (MI)“.
+ */
+
 package de.hsos.prog3.habity.ui.components;
 
 import android.content.Context;
