@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+
+    <style name="Base.Theme.Habity" parent="Theme.Material3.DayNight.NoActionBar">
+
+        <!-- System background -->
+        <item name="android:colorBackground">@color/bg_dark</item>
+
+        <!-- Brand -->
+        <item name="colorPrimary">@color/brand_dark</item>
+        <item name="colorOnPrimary">@color/text_dark</item>
+
+        <!-- Background -->
+        <item name="colorBackgroundFloating">@color/bg_dark</item>
+        <item name="colorOnBackground">@color/text_dark</item>
+
+        <!-- Surfaces -->
+        <item name="colorSurface">@color/surface_dark</item>
+        <item name="colorOnSurface">@color/text_dark</item>
+
+        <!-- Variants -->
+        <item name="colorSurfaceVariant">@color/brand_mid</item>
+        <item name="colorOnSurfaceVariant">@color/text_dark_secondary</item>
+
+        <!-- Outline -->
+        <item name="colorOutline">@color/outline_dark</item>
+
+        <!-- Secondary -->
+        <item name="colorSecondary">@color/brand_mid</item>
+        <item name="colorOnSecondary">@color/text_dark</item>
+
+        <!-- System bars -->
+        <item name="android:statusBarColor">@color/bg_dark</item>
+        <item name="android:navigationBarColor">@color/bg_dark</item>
+
+    </style>
+
+</resources>

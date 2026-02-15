@@ -1,0 +1,25 @@
+package de.hsos.prog3.habity.domain;
+
+public enum HabitColor {
+
+    RED("#F44336"), PINK("#E91E63"), PURPLE("#9C27B0"), INDIGO("#3F51B5"), BLUE("#2196F3"), TEAL("#009688"), GREEN("#4CAF50"), ORANGE("#FF9800");
+
+    private final String hex;
+
+    HabitColor(String hex) {
+        this.hex = hex;
+    }
+
+    public static HabitColor fromHex(String hex) {
+        for (HabitColor c : values()) {
+            if (c.hex.equalsIgnoreCase(hex)) {
+                return c;
+            }
+        }
+        return GREEN;
+    }
+
+    public String getHex() {
+        return hex;
+    }
+}

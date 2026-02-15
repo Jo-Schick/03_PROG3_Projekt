@@ -1,0 +1,45 @@
+package de.hsos.prog3.habity;
+
+import android.app.Application;
+
+import androidx.appcompat.app.AppCompatDelegate;
+import androidx.core.os.LocaleListCompat;
+
+import de.hsos.prog3.habity.data.repository.SettingsRepository;
+
+public class HabityApplication extends Application {
+
+    @Override
+    public void onCreate() {
+        super.onCreate();
+        applySavedSettings();
+    }
+
+    private void applySavedSettings() {
+
+        SettingsRepository repository = new SettingsRepository(this);
+
+        String theme = repository.getTheme();
+
+        switch (theme) {
+            case "DARK":
+                AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_YES);
+                break;
+
+            case "LIGHT":
+                AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO);
+                break;
+
+            default:
+                AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM);
+        }
+
+        String language = repository.getLanguage();
+
+        if ("SYSTEM".equals(language) || language == null) {
+            AppCompatDelegate.setApplicationLocales(LocaleListCompat.getEmptyLocaleList());
+        } else {
+            AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags(language));
+        }
+    }
+}

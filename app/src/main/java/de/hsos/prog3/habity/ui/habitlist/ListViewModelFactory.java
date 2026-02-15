@@ -1,0 +1,36 @@
+package de.hsos.prog3.habity.ui.habitlist;
+
+import android.content.Context;
+
+import androidx.annotation.NonNull;
+import androidx.lifecycle.ViewModel;
+import androidx.lifecycle.ViewModelProvider;
+
+import de.hsos.prog3.habity.data.db.HabityDatabaseProvider;
+import de.hsos.prog3.habity.data.repository.HabitRepository;
+import de.hsos.prog3.habity.data.repository.SettingsRepository;
+
+public class ListViewModelFactory implements ViewModelProvider.Factory {
+
+    private final Context appContext;
+
+    public ListViewModelFactory(Context context) {
+        this.appContext = context.getApplicationContext();
+    }
+
+    @NonNull
+    @Override
+    @SuppressWarnings("unchecked")
+    public <T extends ViewModel> T create(@NonNull Class<T> modelClass) {
+
+        if (!modelClass.isAssignableFrom(ListViewModel.class)) {
+            throw new IllegalArgumentException("Unknown ViewModel class: " + modelClass);
+        }
+
+        HabitRepository habitRepository = new HabitRepository(HabityDatabaseProvider.getInstance(appContext).habitDao(), HabityDatabaseProvider.getInstance(appContext).progressDao());
+
+        SettingsRepository settingsRepository = new SettingsRepository(appContext);
+
+        return (T) new ListViewModel(habitRepository, settingsRepository);
+    }
+}

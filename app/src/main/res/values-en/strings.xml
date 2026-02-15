@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="save">Save</string>
+    <string name="more_details">More Details</string>
+    <string name="settings">Settings</string>
+    <string name="edit_habit">Edit Habit</string>
+    <string name="name">Name</string>
+    <string name="choose">Choose</string>
+    <string name="dark">Dark</string>
+    <string name="light">Light</string>
+    <string name="goal">Goal</string>
+    <string name="saturday">Saturday</string>
+    <string name="sunday">Sunday</string>
+    <string name="frequency">Frequency</string>
+    <string name="day">Day</string>
+    <string name="weekly">Weekly</string>
+    <string name="monthly">Monthly</string>
+    <string name="color">Color</string>
+    <string name="icon">Icon</string>
+    <string name="monday">Monday</string>
+    <string name="tuesday">Tuesday</string>
+    <string name="wednesday">Wednesday</string>
+    <string name="thursday">Thursday</string>
+    <string name="friday">Friday</string>
+    <string name="hello">Hello %1s!</string>
+    <string name="language">Language</string>
+    <string name="german">German</string>
+    <string name="english">English</string>
+    <string name="theme">Theme</string>
+    <string name="add">add</string>
+    <string name="check">check</string>
+    <string name="please_select">Please select</string>
+    <string name="arrow_drop_down">Arrow Dropdown</string>
+    <string name="hello_no_name">Hello you!</string>
+    <string name="system">System</string>
+    <string name="saved">Saved!</string>
+    <string name="new_habit">New Habit</string>
+    <string name="per_day">/ day</string>
+    <string name="please_fill_all_fields">Please fill all fields!</string>
+    <string name="invalid_number">Invalid number!</string>
+</resources>

@@ -1,0 +1,27 @@
+package de.hsos.prog3.habity.domain;
+
+import de.hsos.prog3.habity.R;
+
+public enum HabitIcon {
+
+    BLANK(R.drawable.ic_habit_blank), BIKE(R.drawable.ic_habit_bike), CLEANING(R.drawable.ic_habit_cleaning), FORK_SPOON(R.drawable.ic_habit_fork_spoon), LAPTOP(R.drawable.ic_habit_laptop), MEDICATION(R.drawable.ic_habit_medication), MONEY(R.drawable.ic_habit_money), READING(R.drawable.ic_habit_reading), STEPS(R.drawable.ic_habit_steps), STYLUS(R.drawable.ic_habit_stylus_note), TRASH(R.drawable.ic_habit_trash), WATER(R.drawable.ic_habit_water);
+
+    private final int resId;
+
+    HabitIcon(int resId) {
+        this.resId = resId;
+    }
+
+    public static HabitIcon fromRes(int resId) {
+        for (HabitIcon icon : values()) {
+            if (icon.resId == resId) {
+                return icon;
+            }
+        }
+        return BLANK;
+    }
+
+    public int getResId() {
+        return resId;
+    }
+}
