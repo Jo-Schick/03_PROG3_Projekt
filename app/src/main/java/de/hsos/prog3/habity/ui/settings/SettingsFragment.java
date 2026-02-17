@@ -44,9 +44,8 @@ public class SettingsFragment extends Fragment {
     private String selectedLanguage;
     private String selectedTheme;
 
-    @Nullable
     @Override
-    public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
+    public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
 
         View view = inflater.inflate(R.layout.fragment_settings, container, false);
 
@@ -83,7 +82,7 @@ public class SettingsFragment extends Fragment {
         if ("de".equals(selectedLanguage)) {
             tvLanguage.setText(getString(R.string.german));
         } else if ("en".equals(selectedLanguage)) {
-            tvLanguage.setText(getString(R.string.english));
+            tvLanguage.setText(getString(R.string.englisch));
         } else {
             tvLanguage.setText(getString(R.string.system));
         }
@@ -140,7 +139,7 @@ public class SettingsFragment extends Fragment {
 
         dropdown.setOnClickListener(v -> {
 
-            String[] displayLanguages = {getString(R.string.system), getString(R.string.german), getString(R.string.english)};
+            String[] displayLanguages = {getString(R.string.system), getString(R.string.german), getString(R.string.englisch)};
 
             String[] internalValues = {"SYSTEM", "de", "en"};
 

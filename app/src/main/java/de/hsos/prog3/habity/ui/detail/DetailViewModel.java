@@ -48,17 +48,6 @@ public class DetailViewModel extends ViewModel {
         return progressMap;
     }
 
-    public LiveData<String> getToastMessage() {
-        return toastMessage;
-    }
-
-    public void onCheckClicked() {
-        io.execute(() -> {
-            repository.addCheck(habitId);
-            loadHabit();
-        });
-    }
-
     private void loadHabit() {
         io.execute(() -> {
             Habit h = repository.getHabitById(habitId);

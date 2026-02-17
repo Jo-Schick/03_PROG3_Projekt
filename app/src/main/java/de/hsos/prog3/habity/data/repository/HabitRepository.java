@@ -41,12 +41,13 @@ public class HabitRepository {
 
         LocalDate date = today();
 
-        ProgressEntity progress = progressDao.getForDay(habitId, date);
+        ProgressEntity progress = progressDao.getProgressForDay(habitId, date);
 
         if (progress == null) {
             progress = new ProgressEntity();
             progress.habitId = habitId;
             progress.date = date;
+
             Habit habit = getHabitById(habitId);
             progress.count = 1;
             progress.targetAtThatDay = habit.getTargetPerDay();
@@ -60,7 +61,7 @@ public class HabitRepository {
 
     public int getTodayCount(long habitId) {
 
-        ProgressEntity progress = progressDao.getForDay(habitId, today());
+        ProgressEntity progress = progressDao.getProgressForDay(habitId, today());
 
         return progress == null ? 0 : progress.count;
     }
@@ -71,14 +72,13 @@ public class HabitRepository {
         entity.targetPerDay = targetPerDay;
         entity.iconRes = iconRes;
         entity.color = color;
-        entity.active = true;
 
         habitDao.insert(entity);
     }
 
     public List<Habit> getAllHabits() {
 
-        List<HabitEntity> entities = habitDao.getAllActive();
+        List<HabitEntity> entities = habitDao.getAllHabits();
 
         List<Habit> result = new ArrayList<>();
 
@@ -90,7 +90,7 @@ public class HabitRepository {
     }
 
     public Habit getHabitById(long habitId) {
-        HabitEntity entity = habitDao.getById(habitId);
+        HabitEntity entity = habitDao.getHabitById(habitId);
         return entity == null ? null : HabitMapper.toDomain(entity);
     }
 
@@ -107,7 +107,7 @@ public class HabitRepository {
 
     public void updateHabit(long id, String title, int targetPerDay, int iconRes, String color) {
 
-        HabitEntity entity = habitDao.getById(id);
+        HabitEntity entity = habitDao.getHabitById(id);
 
         if (entity == null) return;
 

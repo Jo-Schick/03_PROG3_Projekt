@@ -28,10 +28,9 @@ public interface HabitDao {
     @Update
     void update(HabitEntity habit);
 
-    @Query("SELECT * FROM habits WHERE active = 1")
-    List<HabitEntity> getAllActive();
+    @Query("SELECT * FROM habits")
+    List<HabitEntity> getAllHabits();
 
     @Query("SELECT * FROM habits WHERE id = :id")
-    HabitEntity getById(long id);
-
+    HabitEntity getHabitById(long id);
 }

@@ -59,9 +59,8 @@ public class DetailFragment extends Fragment {
         return f;
     }
 
-    @Nullable
     @Override
-    public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
+    public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
 
         View view = inflater.inflate(R.layout.fragment_detail, container, false);
 
@@ -142,16 +141,12 @@ public class DetailFragment extends Fragment {
         }
     }
 
-    // ===========================
-    // WEEKLY GRID
-    // ===========================
-
     private void buildWeekly(Habit habit, Map<LocalDate, ProgressEntity> map) {
 
         weeklyGrid.removeAllViews();
 
         int columns = 7;
-        int rows = habit.getTargetPerDay() + 1; // +1 Labelzeile
+        int rows = habit.getTargetPerDay() + 1;
 
         weeklyGrid.setColumnCount(columns);
         weeklyGrid.setRowCount(rows);
@@ -165,16 +160,12 @@ public class DetailFragment extends Fragment {
 
             LocalDate date = monday.plusDays(col);
 
-            // =====================
-            // 1️⃣ Label oben (row 0)
-            // =====================
-
             TextView label = new TextView(requireContext());
             label.setText(weekdays[col]);
             label.setGravity(Gravity.CENTER);
             label.setTextSize(14f);
 
-            GridLayout.LayoutParams labelParams = new GridLayout.LayoutParams(GridLayout.spec(0),             // row 0!
+            GridLayout.LayoutParams labelParams = new GridLayout.LayoutParams(GridLayout.spec(0),
                     GridLayout.spec(col, 1f));
 
             labelParams.width = 0;
@@ -189,10 +180,6 @@ public class DetailFragment extends Fragment {
 
             weeklyGrid.addView(label);
 
-            // =====================
-            // 2️⃣ Balken darunter
-            // =====================
-
             int count = 0;
             ProgressEntity p = map.get(date);
             if (p != null) count = p.count;
@@ -203,7 +190,7 @@ public class DetailFragment extends Fragment {
 
                 View square = new View(requireContext());
 
-                GridLayout.LayoutParams lp = new GridLayout.LayoutParams(GridLayout.spec(row + 1),   // +1 wegen Label
+                GridLayout.LayoutParams lp = new GridLayout.LayoutParams(GridLayout.spec(row + 1),
                         GridLayout.spec(col, 1f));
 
                 lp.width = 0;
@@ -227,10 +214,6 @@ public class DetailFragment extends Fragment {
         }
     }
 
-    // ===========================
-    // MONTHLY GRID
-    // ===========================
-
     private void buildMonthly(Habit habit, Map<LocalDate, ProgressEntity> map) {
 
         monthlyGrid.removeAllViews();
@@ -253,8 +236,6 @@ public class DetailFragment extends Fragment {
 
         monthlyGrid.setRowCount(rows);
 
-        // ===== Header =====
-
         String[] weekdays = {"Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"};
 
         for (int col = 0; col < columns; col++) {
@@ -274,12 +255,10 @@ public class DetailFragment extends Fragment {
             monthlyHeader.addView(tv);
         }
 
-        // ===== Zellen =====
-
         monthlyGrid.post(() -> {
 
             int availableWidth = monthlyGrid.getWidth();
-            int spacing = UiUtil.dp(requireContext(), 2) * 2; // links+rechts Margin
+            int spacing = UiUtil.dp(requireContext(), 2) * 2;
             int cellSize = (availableWidth - (columns * spacing)) / columns;
 
             for (int i = 0; i < rows * 7; i++) {
@@ -294,7 +273,6 @@ public class DetailFragment extends Fragment {
 
                 cell.setLayoutParams(lp);
 
-                // Leere Felder vor Monatsbeginn
                 if (i < offset || i >= offset + length) {
                     cell.setAlpha(0f);
                     monthlyGrid.addView(cell);

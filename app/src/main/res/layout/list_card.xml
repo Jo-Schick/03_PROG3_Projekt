@@ -8,14 +8,12 @@
     android:padding="16dp"
     android:layout_marginBottom="16dp">
 
-    <!-- Top Row -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
         android:gravity="center_vertical">
 
-        <!-- Icon -->
         <ImageView
             android:id="@+id/iv_icon"
             android:layout_width="40dp"
@@ -23,7 +21,6 @@
             android:contentDescription="@string/icon"
             android:padding="8dp"/>
 
-        <!-- Title -->
         <TextView
             android:id="@+id/tv_title"
             android:layout_width="0dp"
@@ -34,7 +31,6 @@
             android:textAppearance="?attr/textAppearanceTitleMedium"
             android:textColor="?attr/colorOnSurface"/>
 
-        <!-- Check Button -->
         <ImageButton
             android:id="@+id/btn_check"
             android:layout_width="40dp"
@@ -45,7 +41,6 @@
             android:contentDescription="@string/check"/>
     </LinearLayout>
 
-    <!-- Progress Segments -->
     <LinearLayout
         android:id="@+id/progress_segments"
         android:layout_width="match_parent"
@@ -53,7 +48,6 @@
         android:layout_marginTop="12dp"
         android:orientation="horizontal"/>
 
-    <!-- Progress Grid (Placeholder) -->
     <GridLayout
         android:id="@+id/progress_grid"
         android:layout_width="match_parent"

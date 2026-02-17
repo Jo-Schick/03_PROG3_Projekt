@@ -40,9 +40,8 @@ public class CreateFragment extends Fragment {
     private HabitColor selectedColor = HabitColor.RED;
     private HabitIcon selectedIcon = HabitIcon.BLANK;
 
-    @Nullable
     @Override
-    public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
+    public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
 
         View view = inflater.inflate(R.layout.fragment_create, container, false);
 

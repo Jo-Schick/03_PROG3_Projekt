@@ -30,7 +30,7 @@ public interface ProgressDao {
     void update(ProgressEntity progress);
 
     @Query("SELECT * FROM habit_progress WHERE habitId = :habitId AND date = :date")
-    ProgressEntity getForDay(long habitId, LocalDate date);
+    ProgressEntity getProgressForDay(long habitId, LocalDate date);
 
     @Query("SELECT * FROM habit_progress WHERE habitId = :habitId")
     List<ProgressEntity> getAllForHabit(long habitId);

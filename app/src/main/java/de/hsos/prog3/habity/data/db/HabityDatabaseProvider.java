@@ -109,19 +109,15 @@ public class HabityDatabaseProvider {
 
         LocalDate[] days = {LocalDate.of(2026, 2, 7), LocalDate.of(2026, 2, 8), LocalDate.of(2026, 2, 11), LocalDate.of(2026, 2, 12)};
 
-        // Habit 1 (1/1)
         insertProgress(progressDao, dummyHabit01Id, days[0], 1, 1);
 
-        // Habit 2 (1/2, 2/2)
         insertProgress(progressDao, dummyHabit02Id, days[0], 1, 2);
         insertProgress(progressDao, dummyHabit02Id, days[1], 2, 2);
 
-        // Habit 3 (1/3, 2/3, 3/3)
         insertProgress(progressDao, dummyHabit03Id, days[0], 1, 3);
         insertProgress(progressDao, dummyHabit03Id, days[1], 2, 3);
         insertProgress(progressDao, dummyHabit03Id, days[2], 3, 3);
 
-        // Habit 4 (1/4, 2/4, 3/4, 4/4)
         insertProgress(progressDao, dummyHabit04Id, days[0], 1, 4);
         insertProgress(progressDao, dummyHabit04Id, days[1], 2, 4);
         insertProgress(progressDao, dummyHabit04Id, days[2], 3, 4);

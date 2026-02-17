@@ -63,10 +63,7 @@ public class EditViewModel extends ViewModel {
         });
     }
 
-    public void updateHabit(String title,
-                            int targetPerDay,
-                            int iconRes,
-                            String color) {
+    public void updateHabit(String title, int targetPerDay, int iconRes, String color) {
 
         io.execute(() -> {
 
@@ -80,13 +77,7 @@ public class EditViewModel extends ViewModel {
                 return;
             }
 
-            repository.updateHabit(
-                    habitId,
-                    title,
-                    targetPerDay,
-                    iconRes,
-                    color
-            );
+            repository.updateHabit(habitId, title, targetPerDay, iconRes, color);
 
             saveSuccess.postValue(true);
         });

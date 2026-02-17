@@ -19,8 +19,6 @@ import android.widget.Button;
 import android.widget.EditText;
 import android.widget.Toast;
 
-import androidx.annotation.NonNull;
-import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
 
@@ -56,21 +54,13 @@ public class EditFragment extends Fragment {
         return fragment;
     }
 
-    @Nullable
     @Override
-    public View onCreateView(
-            @NonNull LayoutInflater inflater,
-            @Nullable ViewGroup container,
-            @Nullable Bundle savedInstanceState
-    ) {
+    public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
         View view = inflater.inflate(R.layout.fragment_edit, container, false);
 
         habitId = requireArguments().getLong(ARG_ID);
 
-        viewModel = new ViewModelProvider(
-                this,
-                new EditViewModelFactory(requireContext(), habitId)
-        ).get(EditViewModel.class);
+        viewModel = new ViewModelProvider(this, new EditViewModelFactory(requireContext(), habitId)).get(EditViewModel.class);
 
         etGoal = view.findViewById(R.id.et_goal);
         etFrequency = view.findViewById(R.id.et_frequency);
@@ -78,7 +68,6 @@ public class EditFragment extends Fragment {
         colorPicker = view.findViewById(R.id.color_picker);
         iconPicker = view.findViewById(R.id.icon_picker);
 
-        // Listener: schreibt immer in unsere Felder
         colorPicker.setOnColorSelectedListener(color -> selectedColor = color);
         iconPicker.setOnIconSelectedListener(icon -> selectedIcon = icon);
 
@@ -140,11 +129,6 @@ public class EditFragment extends Fragment {
         if (selectedColor == null) selectedColor = HabitColor.GREEN;
         if (selectedIcon == null) selectedIcon = HabitIcon.BLANK;
 
-        viewModel.updateHabit(
-                goal,
-                frequency,
-                selectedIcon.getResId(),
-                selectedColor.getHex()
-        );
+        viewModel.updateHabit(goal, frequency, selectedIcon.getResId(), selectedColor.getHex());
     }
 }

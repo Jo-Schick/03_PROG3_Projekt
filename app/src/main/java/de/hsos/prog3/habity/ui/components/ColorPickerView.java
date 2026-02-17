@@ -34,7 +34,7 @@ public class ColorPickerView extends HorizontalScrollView {
         this(context, null);
     }
 
-    public ColorPickerView(Context context, @Nullable AttributeSet attrs) {
+    public ColorPickerView(Context context, AttributeSet attrs) {
         super(context, attrs);
 
         setHorizontalScrollBarEnabled(false);

@@ -14,7 +14,6 @@
         android:orientation="vertical"
         android:padding="16dp">
 
-        <!-- Titel -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -23,7 +22,6 @@
             android:textAppearance="?attr/textAppearanceHeadlineLarge"
             android:textColor="?attr/colorOnBackground" />
 
-        <!-- Card -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -31,7 +29,6 @@
             android:orientation="vertical"
             android:padding="16dp">
 
-            <!-- HEADER ROW -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -65,15 +62,12 @@
                     app:tint="?attr/colorOnSurface" />
             </LinearLayout>
 
-            <!-- Segments -->
             <LinearLayout
                 android:id="@+id/progress_segments"
                 android:layout_width="match_parent"
                 android:layout_height="8dp"
                 android:layout_marginTop="12dp"
                 android:orientation="horizontal" />
-
-            <!-- ================= WEEKLY ================= -->
 
             <TextView
                 android:layout_width="wrap_content"
@@ -82,15 +76,12 @@
                 android:text="@string/weekly"
                 android:textAppearance="?attr/textAppearanceTitleMedium" />
 
-            <!-- Weekly Grid -->
             <GridLayout
                 android:id="@+id/weekly_grid"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
                 android:columnCount="7" />
-
-            <!-- ================= MONTHLY ================= -->
 
             <TextView
                 android:layout_width="wrap_content"
@@ -106,7 +97,6 @@
                 android:paddingStart="12dp"
                 android:paddingEnd="12dp">
 
-                <!-- Wochentags-Header -->
                 <GridLayout
                     android:id="@+id/monthly_header"
                     android:layout_width="match_parent"
@@ -114,8 +104,6 @@
                     android:layout_marginTop="8dp"
                     android:columnCount="7" />
 
-
-                <!-- Monthly Grid -->
                 <GridLayout
                     android:id="@+id/monthly_grid"
                     android:layout_width="match_parent"

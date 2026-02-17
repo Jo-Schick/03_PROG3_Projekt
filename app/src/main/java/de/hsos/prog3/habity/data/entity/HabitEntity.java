@@ -20,10 +20,6 @@ public class HabitEntity {
     public long id;
     public String title;
     public int targetPerDay;
-
     public int iconRes;
     public String color;
-
-    public boolean active = true;
-
 }

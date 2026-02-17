@@ -83,7 +83,6 @@ public class ListViewModel extends ViewModel {
             int todayCount = habitRepository.getTodayCount(habitId);
             int target = habit.getTargetPerDay();
 
-            // Bereits erledigt: keine weitere Erledigung anlegen
             if (todayCount >= target) {
                 toastMessage.postValue("Habit für heute bereits erledigt");
                 return;

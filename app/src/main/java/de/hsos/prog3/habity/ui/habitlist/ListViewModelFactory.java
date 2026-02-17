@@ -28,10 +28,8 @@ public class ListViewModelFactory implements ViewModelProvider.Factory {
         this.appContext = context.getApplicationContext();
     }
 
-    @NonNull
     @Override
-    @SuppressWarnings("unchecked")
-    public <T extends ViewModel> T create(@NonNull Class<T> modelClass) {
+    public <T extends ViewModel> T create(Class<T> modelClass) {
 
         if (!modelClass.isAssignableFrom(ListViewModel.class)) {
             throw new IllegalArgumentException("Unknown ViewModel class: " + modelClass);

@@ -27,10 +27,8 @@ public class CreateViewModelFactory implements ViewModelProvider.Factory {
         this.context = context.getApplicationContext();
     }
 
-    @NonNull
     @Override
-    @SuppressWarnings("unchecked")
-    public <T extends ViewModel> T create(@NonNull Class<T> modelClass) {
+    public <T extends ViewModel> T create(Class<T> modelClass) {
 
         HabitRepository repository = new HabitRepository(HabityDatabaseProvider.getInstance(context).habitDao(), HabityDatabaseProvider.getInstance(context).progressDao());
 

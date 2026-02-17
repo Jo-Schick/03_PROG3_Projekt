@@ -26,10 +26,8 @@ public class SettingsViewModelFactory implements ViewModelProvider.Factory {
         this.context = context;
     }
 
-    @NonNull
     @Override
-    @SuppressWarnings("unchecked")
-    public <T extends ViewModel> T create(@NonNull Class<T> modelClass) {
+    public <T extends ViewModel> T create(Class<T> modelClass) {
         SettingsRepository repository = new SettingsRepository(context);
         return (T) new SettingsViewModel(repository);
     }

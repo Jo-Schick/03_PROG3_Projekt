@@ -34,7 +34,7 @@ public class IconPickerView extends HorizontalScrollView {
         this(context, null);
     }
 
-    public IconPickerView(Context context, @Nullable AttributeSet attrs) {
+    public IconPickerView(Context context, AttributeSet attrs) {
         super(context, attrs);
 
         setHorizontalScrollBarEnabled(false);
