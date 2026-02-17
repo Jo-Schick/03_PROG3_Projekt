@@ -13,9 +13,9 @@ Trennung von UI, Logik und Datenhaltung im Fokus.
 
 Zum Öffnen und Ausführen des Projekts werden benötigt:
 
-- Android Studio (Version 2025.1.1 oder kompatibel)
+- Android Studio (Version 2025.1.1)
 - Gradle gemäß Projektkonfiguration
-- Android SDK (minSdk 26 oder höher)
+- Android SDK (minSdkVersion 26)
 - Java 11
 
 ---
