@@ -20,6 +20,9 @@ import java.util.concurrent.Executors;
 import de.hsos.prog3.habity.data.repository.HabitRepository;
 import de.hsos.prog3.habity.domain.Habit;
 
+/**
+ * ViewModel für den Bearbeiten-Screen einer Gewohnheit.
+ */
 public class EditViewModel extends ViewModel {
 
     private final HabitRepository repository;
@@ -50,8 +53,10 @@ public class EditViewModel extends ViewModel {
         return errorMessage;
     }
 
+    /**
+     * Lädt die Gewohnheit anhand der ID.
+     */
     private void loadHabit() {
-
         io.execute(() -> {
             Habit h = repository.getHabitById(habitId);
 
@@ -63,8 +68,15 @@ public class EditViewModel extends ViewModel {
         });
     }
 
+    /**
+     * Aktualisiert die Gewohnheit nach Validierung.
+     *
+     * @param title neuer Titel
+     * @param targetPerDay neues Tagesziel
+     * @param iconRes Ressourcen-ID des Icons
+     * @param color Farbwert als Hex-String
+     */
     public void updateHabit(String title, int targetPerDay, int iconRes, String color) {
-
         io.execute(() -> {
 
             if (title == null || title.isBlank()) {

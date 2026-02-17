@@ -30,6 +30,10 @@ import de.hsos.prog3.habity.domain.HabitIcon;
 import de.hsos.prog3.habity.ui.components.ColorPickerView;
 import de.hsos.prog3.habity.ui.components.IconPickerView;
 
+/**
+ * Fragment zum Erstellen einer neuen Gewohnheit.
+ * Enthält Eingabefelder sowie Farb- und Icon-Auswahl.
+ */
 public class CreateFragment extends Fragment {
 
     private CreateViewModel viewModel;
@@ -40,6 +44,15 @@ public class CreateFragment extends Fragment {
     private HabitColor selectedColor = HabitColor.RED;
     private HabitIcon selectedIcon = HabitIcon.BLANK;
 
+    /**
+     * Erstellt die View und initialisiert
+     * alle UI-Elemente und Listener.
+     *
+     * @param inflater           LayoutInflater
+     * @param container          Parent-Container
+     * @param savedInstanceState gespeicherter Zustand
+     * @return erzeugte View
+     */
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
 
@@ -68,6 +81,10 @@ public class CreateFragment extends Fragment {
         return view;
     }
 
+    /**
+     * Beobachtet LiveData aus dem ViewModel
+     * für Erfolg und Fehlermeldungen.
+     */
     private void observeViewModel() {
 
         viewModel.getSaveSuccess().observe(getViewLifecycleOwner(), success -> {
@@ -87,6 +104,10 @@ public class CreateFragment extends Fragment {
         });
     }
 
+    /**
+     * Liest die Eingaben aus und startet
+     * das Erstellen eines neuen Habits.
+     */
     private void saveHabit() {
 
         String goal = etGoal.getText().toString().trim();

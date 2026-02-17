@@ -29,6 +29,9 @@ import de.hsos.prog3.habity.domain.HabitIcon;
 import de.hsos.prog3.habity.ui.components.ColorPickerView;
 import de.hsos.prog3.habity.ui.components.IconPickerView;
 
+/**
+ * Fragment zum Bearbeiten einer bestehenden Gewohnheit.
+ */
 public class EditFragment extends Fragment {
 
     private static final String ARG_ID = "habit_id";
@@ -46,6 +49,12 @@ public class EditFragment extends Fragment {
 
     private long habitId;
 
+    /**
+     * Erstellt eine neue Instanz des Fragments mit Habit-ID.
+     *
+     * @param habitId ID der zu bearbeitenden Gewohnheit
+     * @return neues EditFragment
+     */
     public static EditFragment newInstance(long habitId) {
         EditFragment fragment = new EditFragment();
         Bundle args = new Bundle();
@@ -54,6 +63,14 @@ public class EditFragment extends Fragment {
         return fragment;
     }
 
+    /**
+     * Erstellt die View und initialisiert UI und ViewModel.
+     *
+     * @param inflater LayoutInflater
+     * @param container übergeordneter Container
+     * @param savedInstanceState gespeicherter Zustand
+     * @return erzeugte View
+     */
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
         View view = inflater.inflate(R.layout.fragment_edit, container, false);
@@ -79,6 +96,9 @@ public class EditFragment extends Fragment {
         return view;
     }
 
+    /**
+     * Beobachtet LiveData aus dem ViewModel.
+     */
     private void observeViewModel() {
         viewModel.getHabit().observe(getViewLifecycleOwner(), this::populateFields);
 
@@ -96,6 +116,11 @@ public class EditFragment extends Fragment {
         });
     }
 
+    /**
+     * Befüllt die Eingabefelder mit vorhandenen Daten.
+     *
+     * @param habit zu bearbeitende Gewohnheit
+     */
     private void populateFields(Habit habit) {
         if (habit == null) return;
 
@@ -109,6 +134,9 @@ public class EditFragment extends Fragment {
         iconPicker.setSelectedIcon(selectedIcon);
     }
 
+    /**
+     * Validiert die Eingaben und speichert die Änderungen.
+     */
     private void saveHabit() {
         String goal = etGoal.getText().toString().trim();
         String freqString = etFrequency.getText().toString().trim();

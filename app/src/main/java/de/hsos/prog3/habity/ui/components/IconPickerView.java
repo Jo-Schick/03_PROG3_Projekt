@@ -24,16 +24,31 @@ import androidx.annotation.Nullable;
 import de.hsos.prog3.habity.domain.HabitIcon;
 import de.hsos.prog3.habity.util.UiUtil;
 
+/**
+ * Horizontale Icon-Auswahl für Habits.
+ * Zeigt alle verfügbaren HabitIcon-Werte an.
+ */
 public class IconPickerView extends HorizontalScrollView {
 
     private final LinearLayout container;
     private OnIconSelectedListener listener;
     private HabitIcon selectedIcon;
 
+    /**
+     * Erstellt die View mit Context.
+     *
+     * @param context Context der Anwendung
+     */
     public IconPickerView(Context context) {
         this(context, null);
     }
 
+    /**
+     * Erstellt die View mit Attributen.
+     *
+     * @param context Context der Anwendung
+     * @param attrs   XML-Attribute
+     */
     public IconPickerView(Context context, AttributeSet attrs) {
         super(context, attrs);
 
@@ -46,6 +61,9 @@ public class IconPickerView extends HorizontalScrollView {
         build();
     }
 
+    /**
+     * Baut die Icon-Auswahl-Elemente auf.
+     */
     private void build() {
 
         for (HabitIcon icon : HabitIcon.values()) {
@@ -90,6 +108,10 @@ public class IconPickerView extends HorizontalScrollView {
         }
     }
 
+    /**
+     * Aktualisiert die visuelle Markierung
+     * des ausgewählten Icons.
+     */
     private void updateSelection() {
 
         int strokeWidth = UiUtil.dp(getContext(), 3);
@@ -113,15 +135,28 @@ public class IconPickerView extends HorizontalScrollView {
         }
     }
 
+    /**
+     * Setzt den Listener für Icon-Auswahl.
+     *
+     * @param listener Callback bei Icon-Auswahl
+     */
     public void setOnIconSelectedListener(OnIconSelectedListener listener) {
         this.listener = listener;
     }
 
+    /**
+     * Setzt das aktuell ausgewählte Icon.
+     *
+     * @param icon ausgewähltes HabitIcon
+     */
     public void setSelectedIcon(HabitIcon icon) {
         this.selectedIcon = icon;
         updateSelection();
     }
 
+    /**
+     * Listener für die Auswahl eines Icons.
+     */
     public interface OnIconSelectedListener {
         void onIconSelected(HabitIcon icon);
     }

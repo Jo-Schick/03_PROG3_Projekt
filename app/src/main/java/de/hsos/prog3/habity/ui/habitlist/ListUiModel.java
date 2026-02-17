@@ -15,6 +15,10 @@ import java.util.Map;
 
 import de.hsos.prog3.habity.data.entity.ProgressEntity;
 
+/**
+ * UI-Modell für die Listenansicht.
+ * Enthält alle Daten, die für die Darstellung eines Habits benötigt werden.
+ */
 public class ListUiModel {
 
     public final long id;
@@ -27,6 +31,17 @@ public class ListUiModel {
 
     public final Map<LocalDate, ProgressEntity> progressMap;
 
+    /**
+     * Erstellt ein neues UI-Modell.
+     *
+     * @param id            ID des Habits
+     * @param title         Titel der Gewohnheit
+     * @param iconRes       Ressourcen-ID des Icons
+     * @param color         Farbwert als String
+     * @param todayCount    Anzahl der heutigen Einträge
+     * @param targetPerDay  Ziel pro Tag
+     * @param progressMap   Map mit Fortschritten pro Datum
+     */
     public ListUiModel(long id, String title, int iconRes, String color, int todayCount, int targetPerDay, Map<LocalDate, ProgressEntity> progressMap) {
         this.id = id;
         this.title = title;

@@ -39,6 +39,10 @@ import de.hsos.prog3.habity.domain.Habit;
 import de.hsos.prog3.habity.ui.edit.EditFragment;
 import de.hsos.prog3.habity.util.UiUtil;
 
+/**
+ * Fragment zur Anzeige einer einzelnen Gewohnheit
+ * mit Tages-, Wochen- und Monatsübersicht.
+ */
 public class DetailFragment extends Fragment {
 
     private static final String ARG_ID = "habit_id";
@@ -51,6 +55,12 @@ public class DetailFragment extends Fragment {
     private GridLayout monthlyHeader;
     private GridLayout monthlyGrid;
 
+    /**
+     * Erstellt eine neue Instanz des DetailFragments.
+     *
+     * @param id ID der Gewohnheit
+     * @return neue Fragment-Instanz
+     */
     public static DetailFragment newInstance(long id) {
         DetailFragment f = new DetailFragment();
         Bundle b = new Bundle();
@@ -59,6 +69,14 @@ public class DetailFragment extends Fragment {
         return f;
     }
 
+    /**
+     * Initialisiert Layout, ViewModel und UI-Elemente.
+     *
+     * @param inflater  LayoutInflater
+     * @param container Parent-Container
+     * @param savedInstanceState gespeicherter Zustand
+     * @return erzeugte View
+     */
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
 
@@ -86,6 +104,9 @@ public class DetailFragment extends Fragment {
         return view;
     }
 
+    /**
+     * Registriert Observer für Habit- und Fortschrittsdaten.
+     */
     private void observe() {
 
         viewModel.getHabit().observe(getViewLifecycleOwner(), habit -> {
@@ -105,6 +126,12 @@ public class DetailFragment extends Fragment {
         });
     }
 
+    /**
+     * Baut die Segmentanzeige für den heutigen Fortschritt.
+     *
+     * @param habit Gewohnheit
+     * @param map   Fortschrittsdaten
+     */
     private void buildTodaySegments(Habit habit, Map<LocalDate, ProgressEntity> map) {
 
         segments.removeAllViews();
@@ -141,6 +168,12 @@ public class DetailFragment extends Fragment {
         }
     }
 
+    /**
+     * Erstellt die Wochenübersicht als Grid.
+     *
+     * @param habit Gewohnheit
+     * @param map   Fortschrittsdaten
+     */
     private void buildWeekly(Habit habit, Map<LocalDate, ProgressEntity> map) {
 
         weeklyGrid.removeAllViews();
@@ -214,6 +247,12 @@ public class DetailFragment extends Fragment {
         }
     }
 
+    /**
+     * Erstellt die Monatsübersicht als Kalender-Raster.
+     *
+     * @param habit Gewohnheit
+     * @param map   Fortschrittsdaten
+     */
     private void buildMonthly(Habit habit, Map<LocalDate, ProgressEntity> map) {
 
         monthlyGrid.removeAllViews();
@@ -308,6 +347,11 @@ public class DetailFragment extends Fragment {
         });
     }
 
+    /**
+     * Setzt Icon und Hintergrundfarbe der Gewohnheit.
+     *
+     * @param habit Gewohnheit
+     */
     private void styleIcon(Habit habit) {
 
         ivIcon.setImageResource(habit.getIcon().getResId());
@@ -321,6 +365,9 @@ public class DetailFragment extends Fragment {
         ivIcon.setBackground(iconBg);
     }
 
+    /**
+     * Lädt die Daten beim Zurückkehren zum Fragment neu.
+     */
     @Override
     public void onResume() {
         super.onResume();

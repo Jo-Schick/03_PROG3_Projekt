@@ -19,16 +19,31 @@ import androidx.lifecycle.ViewModelProvider;
 import de.hsos.prog3.habity.data.db.HabityDatabaseProvider;
 import de.hsos.prog3.habity.data.repository.HabitRepository;
 
+/**
+ * Factory zum Erstellen eines DetailViewModels.
+ */
 public class DetailViewModelFactory implements ViewModelProvider.Factory {
 
     private final Context context;
     private final long habitId;
 
+    /**
+     * Erstellt die Factory.
+     *
+     * @param context Context der Anwendung
+     * @param habitId ID der Gewohnheit
+     */
     public DetailViewModelFactory(Context context, long habitId) {
         this.context = context.getApplicationContext();
         this.habitId = habitId;
     }
 
+    /**
+     * Erzeugt ein DetailViewModel.
+     *
+     * @param modelClass angeforderte ViewModel-Klasse
+     * @return neues DetailViewModel
+     */
     @Override
     public <T extends ViewModel> T create(Class<T> modelClass) {
 

@@ -12,12 +12,14 @@ package de.hsos.prog3.habity.ui.settings;
 
 import android.content.Context;
 
-import androidx.annotation.NonNull;
 import androidx.lifecycle.ViewModel;
 import androidx.lifecycle.ViewModelProvider;
 
 import de.hsos.prog3.habity.data.repository.SettingsRepository;
 
+/**
+ * Factory zum Erstellen eines SettingsViewModel.
+ */
 public class SettingsViewModelFactory implements ViewModelProvider.Factory {
 
     private final Context context;
@@ -26,6 +28,12 @@ public class SettingsViewModelFactory implements ViewModelProvider.Factory {
         this.context = context;
     }
 
+    /**
+     * Erstellt eine neue ViewModel-Instanz.
+     *
+     * @param modelClass Klasse des ViewModels
+     * @return neue ViewModel-Instanz
+     */
     @Override
     public <T extends ViewModel> T create(Class<T> modelClass) {
         SettingsRepository repository = new SettingsRepository(context);

@@ -15,12 +15,27 @@ import de.hsos.prog3.habity.domain.Habit;
 import de.hsos.prog3.habity.domain.HabitColor;
 import de.hsos.prog3.habity.domain.HabitIcon;
 
+/**
+ * Wandelt zwischen HabitEntity und Habit um.
+ */
 public class HabitMapper {
 
+    /**
+     * Konvertiert eine HabitEntity in ein Domain-Objekt.
+     *
+     * @param habitEntity Entity aus der Datenbank
+     * @return Habit als Domain-Objekt
+     */
     public static Habit toDomain(HabitEntity habitEntity) {
         return new Habit(habitEntity.id, habitEntity.title, habitEntity.targetPerDay, HabitIcon.fromRes(habitEntity.iconRes), HabitColor.fromHex(habitEntity.color));
     }
 
+    /**
+     * Konvertiert ein Domain-Objekt in eine HabitEntity.
+     *
+     * @param habit Habit aus der Domain-Schicht
+     * @return HabitEntity für die Datenbank
+     */
     public static HabitEntity toEntity(Habit habit) {
         HabitEntity habitEntity = new HabitEntity();
         habitEntity.id = habit.getId();

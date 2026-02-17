@@ -21,8 +21,6 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
-import androidx.annotation.NonNull;
-import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatDelegate;
 import androidx.core.os.LocaleListCompat;
 import androidx.fragment.app.Fragment;
@@ -30,6 +28,10 @@ import androidx.lifecycle.ViewModelProvider;
 
 import de.hsos.prog3.habity.R;
 
+/**
+ * Fragment für die App-Einstellungen.
+ * Ermöglicht das Ändern von Name, Sprache und Theme.
+ */
 public class SettingsFragment extends Fragment {
 
     private SettingsViewModel viewModel;
@@ -44,6 +46,14 @@ public class SettingsFragment extends Fragment {
     private String selectedLanguage;
     private String selectedTheme;
 
+    /**
+     * Erstellt die View des Settings-Screens und initialisiert die UI.
+     *
+     * @param inflater           LayoutInflater
+     * @param container          übergeordneter Container
+     * @param savedInstanceState gespeicherter Zustand
+     * @return erzeugte View
+     */
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
 
@@ -66,6 +76,9 @@ public class SettingsFragment extends Fragment {
         return view;
     }
 
+    /**
+     * Lädt gespeicherte Einstellungen und setzt die UI-Werte.
+     */
     private void loadExistingValues() {
 
         etName.setText(viewModel.getName());
@@ -77,6 +90,9 @@ public class SettingsFragment extends Fragment {
         updateThemeUI();
     }
 
+    /**
+     * Aktualisiert die Anzeige der gewählten Sprache.
+     */
     private void updateLanguageUI() {
 
         if ("de".equals(selectedLanguage)) {
@@ -88,6 +104,9 @@ public class SettingsFragment extends Fragment {
         }
     }
 
+    /**
+     * Setzt die Click-Listener für die Theme-Auswahl.
+     */
     private void setupThemeToggle() {
 
         btnThemeDark.setOnClickListener(v -> {
@@ -106,6 +125,9 @@ public class SettingsFragment extends Fragment {
         });
     }
 
+    /**
+     * Hebt das aktuell gewählte Theme visuell hervor.
+     */
     private void updateThemeUI() {
 
         btnThemeDark.setBackgroundResource(R.drawable.bg_theme_unselected);
@@ -133,6 +155,11 @@ public class SettingsFragment extends Fragment {
         }
     }
 
+    /**
+     * Öffnet einen Dialog zur Auswahl der Sprache.
+     *
+     * @param view Root-View
+     */
     private void setupLanguageDropdown(View view) {
 
         LinearLayout dropdown = view.findViewById(R.id.language_dropdown_container);
@@ -152,6 +179,11 @@ public class SettingsFragment extends Fragment {
         });
     }
 
+    /**
+     * Speichert die Einstellungen und wendet Änderungen an.
+     *
+     * @param view Root-View
+     */
     private void setupSaveButton(View view) {
 
         Button btnSave = view.findViewById(R.id.btn_save);
@@ -168,6 +200,9 @@ public class SettingsFragment extends Fragment {
         });
     }
 
+    /**
+     * Wendet Theme- und Sprachänderungen zur Laufzeit an.
+     */
     private void applyRuntimeChanges() {
 
         switch (selectedTheme) {

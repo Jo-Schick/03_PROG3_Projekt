@@ -15,7 +15,10 @@ import androidx.room.PrimaryKey;
 
 import java.time.LocalDate;
 
-
+/**
+ * Repräsentiert den täglichen Fortschritt einer Gewohnheit.
+ * Entspricht der Tabelle "habit_progress".
+ */
 @Entity(tableName = "habit_progress")
 public class ProgressEntity {
 

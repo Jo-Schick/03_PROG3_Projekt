@@ -19,6 +19,10 @@ import androidx.lifecycle.ViewModelProvider;
 import de.hsos.prog3.habity.data.db.HabityDatabaseProvider;
 import de.hsos.prog3.habity.data.repository.HabitRepository;
 
+/**
+ * Factory zum Erstellen eines CreateViewModels
+ * mit zugehörigem Repository.
+ */
 public class CreateViewModelFactory implements ViewModelProvider.Factory {
 
     private final Context context;
@@ -27,6 +31,13 @@ public class CreateViewModelFactory implements ViewModelProvider.Factory {
         this.context = context.getApplicationContext();
     }
 
+    /**
+     * Erstellt eine neue Instanz des CreateViewModels.
+     *
+     * @param modelClass gewünschte ViewModel-Klasse
+     * @param <T>        Typ des ViewModels
+     * @return neue ViewModel-Instanz
+     */
     @Override
     public <T extends ViewModel> T create(Class<T> modelClass) {
 

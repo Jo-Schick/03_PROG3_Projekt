@@ -24,10 +24,21 @@ import de.hsos.prog3.habity.R;
 import de.hsos.prog3.habity.ui.habitlist.ListFragment;
 import de.hsos.prog3.habity.ui.settings.SettingsFragment;
 
+/**
+ * Haupt-Activity der Anwendung.
+ * Verwaltet den Fragment-Container und die Navigation
+ * zwischen Listen- und Einstellungsansicht.
+ */
 public class MainActivity extends AppCompatActivity {
 
     private ImageButton navButton;
 
+    /**
+     * Wird beim Start der Activity aufgerufen.
+     * Initialisiert Layout, Navigation und Standard-Fragment.
+     *
+     * @param savedInstanceState gespeicherter Zustand der Activity
+     */
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -57,19 +68,32 @@ public class MainActivity extends AppCompatActivity {
         updateNavButton();
     }
 
+    /**
+     * Öffnet die Listenansicht mit allen Habits.
+     */
     private void openHabitList() {
         getSupportFragmentManager().beginTransaction().replace(R.id.fragment_container, new ListFragment()).commit();
     }
 
+    /**
+     * Öffnet die Einstellungsansicht.
+     */
     private void openSettings() {
         getSupportFragmentManager().beginTransaction().replace(R.id.fragment_container, new SettingsFragment()).addToBackStack("settings").commit();
     }
 
+    /**
+     * Registriert einen Listener für Änderungen im Fragment-Backstack.
+     */
     private void setupBackStackListener() {
 
         getSupportFragmentManager().addOnBackStackChangedListener(this::updateNavButton);
     }
 
+    /**
+     * Aktualisiert das Navigations-Icon abhängig vom aktuellen Backstack.
+     * Zeigt entweder das Einstellungen-Icon oder das Zurück-Icon an.
+     */
     private void updateNavButton() {
 
         boolean isOnRoot = getSupportFragmentManager().getBackStackEntryCount() == 0;

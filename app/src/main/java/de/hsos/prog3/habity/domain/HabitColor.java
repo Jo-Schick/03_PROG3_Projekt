@@ -10,8 +10,10 @@
 
 package de.hsos.prog3.habity.domain;
 
+/**
+ * Definiert die verfügbaren Farben für ein Habit.
+ */
 public enum HabitColor {
-
     RED("#F44336"),
     PINK("#E91E63"),
     PURPLE("#9C27B0"),
@@ -27,6 +29,12 @@ public enum HabitColor {
         this.hex = hex;
     }
 
+    /**
+     * Gibt die passende Farbe anhand eines Hex-Wertes zurück.
+     *
+     * @param hex Hex-Farbwert
+     * @return passende HabitColor
+     */
     public static HabitColor fromHex(String hex) {
         for (HabitColor c : values()) {
             if (c.hex.equalsIgnoreCase(hex)) {

@@ -10,7 +10,6 @@ import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
-import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
 import java.time.LocalDate;
@@ -19,6 +18,9 @@ import de.hsos.prog3.habity.R;
 import de.hsos.prog3.habity.data.entity.ProgressEntity;
 import de.hsos.prog3.habity.util.UiUtil;
 
+/**
+ * ViewHolder für ein einzelnes Habit in der Listenansicht.
+ */
 class HabitViewHolder extends RecyclerView.ViewHolder {
 
     TextView title;
@@ -36,6 +38,12 @@ class HabitViewHolder extends RecyclerView.ViewHolder {
         segments = itemView.findViewById(R.id.progress_segments);
     }
 
+    /**
+     * Befüllt die Karte mit Daten und setzt Click-Listener.
+     *
+     * @param ui Datenmodell für die Anzeige
+     * @param listener Listener für Klick-Events
+     */
     void bind(ListUiModel ui, ListAdapter.OnHabitListener listener) {
 
         title.setText(ui.title);
@@ -59,6 +67,11 @@ class HabitViewHolder extends RecyclerView.ViewHolder {
 
     }
 
+    /**
+     * Setzt Icon und Hintergrundfarbe.
+     *
+     * @param ui Datenmodell für die Anzeige
+     */
     void buildIcons(ListUiModel ui) {
         icon.setImageResource(ui.iconRes);
 
@@ -69,6 +82,11 @@ class HabitViewHolder extends RecyclerView.ViewHolder {
         icon.setBackground(iconBg);
     }
 
+    /**
+     * Baut die segmentierte Tagesanzeige.
+     *
+     * @param ui Datenmodell für die Anzeige
+     */
     void buildSegments(ListUiModel ui) {
 
         segments.removeAllViews();
@@ -97,6 +115,11 @@ class HabitViewHolder extends RecyclerView.ViewHolder {
         }
     }
 
+    /**
+     * Erstellt das Fortschrittsraster der letzten Tage.
+     *
+     * @param ui Datenmodell für die Anzeige
+     */
     void fillGrid(ListUiModel ui) {
 
         grid.removeAllViews();

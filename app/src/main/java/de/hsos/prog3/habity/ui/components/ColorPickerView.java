@@ -24,16 +24,31 @@ import androidx.annotation.Nullable;
 import de.hsos.prog3.habity.domain.HabitColor;
 import de.hsos.prog3.habity.util.UiUtil;
 
+/**
+ * Horizontale Farbauswahl für Habits.
+ * Zeigt alle verfügbaren HabitColor-Werte an.
+ */
 public class ColorPickerView extends HorizontalScrollView {
 
     private final LinearLayout container;
     private OnColorSelectedListener listener;
     private HabitColor selectedColor;
 
+    /**
+     * Erstellt die View mit Context.
+     *
+     * @param context Context der Anwendung
+     */
     public ColorPickerView(Context context) {
         this(context, null);
     }
 
+    /**
+     * Erstellt die View mit Attributen.
+     *
+     * @param context Context der Anwendung
+     * @param attrs   XML-Attribute
+     */
     public ColorPickerView(Context context, AttributeSet attrs) {
         super(context, attrs);
 
@@ -46,6 +61,9 @@ public class ColorPickerView extends HorizontalScrollView {
         build();
     }
 
+    /**
+     * Baut die Farbauswahl-Elemente auf.
+     */
     private void build() {
 
         for (HabitColor color : HabitColor.values()) {
@@ -82,6 +100,10 @@ public class ColorPickerView extends HorizontalScrollView {
         }
     }
 
+    /**
+     * Aktualisiert die visuelle Markierung
+     * der ausgewählten Farbe.
+     */
     private void updateSelection() {
 
         int strokeWidth = UiUtil.dp(getContext(), 3);
@@ -105,15 +127,28 @@ public class ColorPickerView extends HorizontalScrollView {
         }
     }
 
+    /**
+     * Setzt die aktuell ausgewählte Farbe.
+     *
+     * @param color ausgewählte HabitColor
+     */
     public void setSelectedColor(HabitColor color) {
         this.selectedColor = color;
         updateSelection();
     }
 
+    /**
+     * Setzt den Listener für Farbänderungen.
+     *
+     * @param listener Callback bei Farbauswahl
+     */
     public void setOnColorSelectedListener(OnColorSelectedListener listener) {
         this.listener = listener;
     }
 
+    /**
+     * Listener für die Auswahl einer Farbe.
+     */
     public interface OnColorSelectedListener {
         void onColorSelected(HabitColor color);
     }

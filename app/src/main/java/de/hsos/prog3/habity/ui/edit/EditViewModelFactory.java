@@ -18,6 +18,9 @@ import androidx.lifecycle.ViewModelProvider;
 import de.hsos.prog3.habity.data.db.HabityDatabaseProvider;
 import de.hsos.prog3.habity.data.repository.HabitRepository;
 
+/**
+ * Factory zum Erstellen eines EditViewModels.
+ */
 public class EditViewModelFactory implements ViewModelProvider.Factory {
 
     private final Context context;
@@ -28,6 +31,13 @@ public class EditViewModelFactory implements ViewModelProvider.Factory {
         this.habitId = habitId;
     }
 
+    /**
+     * Erstellt ein EditViewModel mit Repository und Habit-ID.
+     *
+     * @param modelClass gewünschte ViewModel-Klasse
+     * @param <T> Typ des ViewModels
+     * @return neue Instanz des EditViewModels
+     */
     @Override
     public <T extends ViewModel> T create(Class<T> modelClass) {
 

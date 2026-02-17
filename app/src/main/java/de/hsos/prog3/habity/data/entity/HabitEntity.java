@@ -13,6 +13,10 @@ package de.hsos.prog3.habity.data.entity;
 import androidx.room.Entity;
 import androidx.room.PrimaryKey;
 
+/**
+ * Repräsentiert eine Gewohnheit in der Datenbank.
+ * Entspricht der Tabelle "habits".
+ */
 @Entity(tableName = "habits")
 public class HabitEntity {
 

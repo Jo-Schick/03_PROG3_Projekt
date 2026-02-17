@@ -108,7 +108,6 @@
                     android:text="@string/theme"
                     android:textAppearance="?attr/textAppearanceHeadline5" />
 
-                <!-- Segmented Control -->
                 <LinearLayout
                     android:id="@+id/theme_toggle"
                     android:layout_width="match_parent"

@@ -26,10 +26,20 @@ import de.hsos.prog3.habity.data.entity.ProgressEntity;
 import de.hsos.prog3.habity.domain.HabitColor;
 import de.hsos.prog3.habity.domain.HabitIcon;
 
+/**
+ * Stellt eine Singleton-Instanz der Datenbank bereit
+ * und fügt bei der ersten Erstellung Demo-Daten ein.
+ */
 public class HabityDatabaseProvider {
 
     private static HabityDatabase INSTANCE;
 
+    /**
+     * Gibt die Datenbank-Instanz zurück.
+     *
+     * @param context Context der Anwendung
+     * @return HabityDatabase-Instanz
+     */
     public static synchronized HabityDatabase getInstance(Context context) {
         if (INSTANCE == null) {
             INSTANCE = Room.databaseBuilder(context.getApplicationContext(), HabityDatabase.class, "habity.db").addCallback(new RoomDatabase.Callback() {
@@ -43,6 +53,11 @@ public class HabityDatabaseProvider {
         return INSTANCE;
     }
 
+    /**
+     * Fügt Demo-Daten nach dem ersten Erstellen der Datenbank ein.
+     *
+     * @param db Datenbankinstanz
+     */
     private static void insertDemoData(HabityDatabase db) {
 
         new Thread(() -> {
@@ -56,6 +71,13 @@ public class HabityDatabaseProvider {
         }).start();
     }
 
+    /**
+     * Erstellt zwei Beispiel-Habits und füllt sie
+     * mit zufälligen Fortschritten für das letzte Jahr.
+     *
+     * @param habitDao DAO für Habits
+     * @param progressDao DAO für Fortschritte
+     */
     private static void fillLastYear(HabitDao habitDao, ProgressDao progressDao) {
         LocalDate today = LocalDate.now();
         HabitEntity dummyHabit01 = new HabitEntity();
@@ -78,6 +100,13 @@ public class HabityDatabaseProvider {
         }
     }
 
+    /**
+     * Erstellt mehrere Beispiel-Habits
+     * und fügt vordefinierte Fortschritte für einzelne Tage ein.
+     *
+     * @param habitDao DAO für Habits
+     * @param progressDao DAO für Fortschritte
+     */
     private static void fillLastDays(HabitDao habitDao, ProgressDao progressDao) {
         HabitEntity dummyHabit01 = new HabitEntity();
         dummyHabit01.title = "Spaziergang";
@@ -124,6 +153,15 @@ public class HabityDatabaseProvider {
         insertProgress(progressDao, dummyHabit04Id, days[3], 4, 4);
     }
 
+    /**
+     * Fügt einen Fortschrittseintrag für ein Habit ein.
+     *
+     * @param dao ProgressDao
+     * @param habitId ID der Gewohnheit
+     * @param date Datum
+     * @param count Anzahl an diesem Tag
+     * @param targetAtThatDay Ziel an diesem Tag
+     */
     private static void insertProgress(ProgressDao dao, long habitId, LocalDate date, int count, int targetAtThatDay) {
         ProgressEntity p = new ProgressEntity();
         p.habitId = habitId;

@@ -10,6 +10,9 @@
 
 package de.hsos.prog3.habity.domain;
 
+/**
+ * Repräsentiert eine Gewohnheit im Domain-Modell.
+ */
 public class Habit {
 
     private final long id;
@@ -18,8 +21,16 @@ public class Habit {
     private final HabitIcon icon;
     private final HabitColor color;
 
+    /**
+     * Erstellt ein neues Habit.
+     *
+     * @param id           ID des Habits
+     * @param title        Titel der Gewohnheit
+     * @param targetPerDay Ziel pro Tag
+     * @param icon         gewähltes Icon
+     * @param color        gewählte Farbe
+     */
     public Habit(long id, String title, int targetPerDay, HabitIcon icon, HabitColor color) {
-
         this.id = id;
         this.title = title;
         this.targetPerDay = targetPerDay;

@@ -16,14 +16,30 @@ import androidx.lifecycle.ViewModel;
 
 import de.hsos.prog3.habity.data.repository.SettingsRepository;
 
+/**
+ * ViewModel für die Einstellungen.
+ */
 public class SettingsViewModel extends ViewModel {
 
     private final SettingsRepository repository;
 
+    /**
+     * Konstruktor.
+     *
+     * @param repository SettingsRepository
+     */
     public SettingsViewModel(SettingsRepository repository) {
         this.repository = repository;
     }
 
+    /**
+     * Speichert Name, Sprache und Theme
+     * und wendet sie an.
+     *
+     * @param name     Benutzername
+     * @param language Sprache
+     * @param theme    Theme
+     */
     public void saveSettings(String name, String language, String theme) {
 
         repository.saveName(name);
@@ -46,6 +62,11 @@ public class SettingsViewModel extends ViewModel {
         return repository.getTheme();
     }
 
+    /**
+     * Setzt das Theme.
+     *
+     * @param theme Theme-Wert
+     */
     private void applyTheme(String theme) {
 
         switch (theme) {
@@ -62,6 +83,11 @@ public class SettingsViewModel extends ViewModel {
         }
     }
 
+    /**
+     * Setzt die Sprache.
+     *
+     * @param language Sprach-Wert
+     */
     private void applyLanguage(String language) {
 
         String tag;

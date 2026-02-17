@@ -23,20 +23,39 @@ import de.hsos.prog3.habity.data.entity.ProgressEntity;
 import de.hsos.prog3.habity.data.mapper.HabitMapper;
 import de.hsos.prog3.habity.domain.Habit;
 
+/**
+ * Verwaltet Habits und Fortschritt über die DAOs.
+ */
 public class HabitRepository {
 
     private final HabitDao habitDao;
     private final ProgressDao progressDao;
 
+    /**
+     * Erstellt das Repository mit DAOs.
+     *
+     * @param habitDao    DAO für Habits
+     * @param progressDao DAO für Fortschritt
+     */
     public HabitRepository(HabitDao habitDao, ProgressDao progressDao) {
         this.habitDao = habitDao;
         this.progressDao = progressDao;
     }
 
+    /**
+     * Gibt das heutige Datum zurück.
+     *
+     * @return aktuelles Datum
+     */
     private LocalDate today() {
         return LocalDate.now();
     }
 
+    /**
+     * Erhöht den Fortschritt für heute oder legt ihn neu an.
+     *
+     * @param habitId ID des Habits
+     */
     public void addCheck(long habitId) {
 
         LocalDate date = today();
@@ -59,6 +78,12 @@ public class HabitRepository {
         }
     }
 
+    /**
+     * Gibt die heutige Anzahl für ein Habit zurück.
+     *
+     * @param habitId ID des Habits
+     * @return Anzahl für heute
+     */
     public int getTodayCount(long habitId) {
 
         ProgressEntity progress = progressDao.getProgressForDay(habitId, today());
@@ -66,6 +91,14 @@ public class HabitRepository {
         return progress == null ? 0 : progress.count;
     }
 
+    /**
+     * Legt ein neues Habit an.
+     *
+     * @param title        Titel
+     * @param targetPerDay Ziel pro Tag
+     * @param iconRes      Icon-Resource
+     * @param color        Farbe als Hex
+     */
     public void createHabit(String title, int targetPerDay, int iconRes, String color) {
         HabitEntity entity = new HabitEntity();
         entity.title = title;
@@ -76,6 +109,11 @@ public class HabitRepository {
         habitDao.insert(entity);
     }
 
+    /**
+     * Lädt alle Habits als Domain-Objekte.
+     *
+     * @return Liste aller Habits
+     */
     public List<Habit> getAllHabits() {
 
         List<HabitEntity> entities = habitDao.getAllHabits();
@@ -89,11 +127,23 @@ public class HabitRepository {
         return result;
     }
 
+    /**
+     * Lädt ein Habit anhand der ID.
+     *
+     * @param habitId ID des Habits
+     * @return Habit oder null
+     */
     public Habit getHabitById(long habitId) {
         HabitEntity entity = habitDao.getHabitById(habitId);
         return entity == null ? null : HabitMapper.toDomain(entity);
     }
 
+    /**
+     * Lädt alle Progress-Einträge eines Habits als Map nach Datum.
+     *
+     * @param habitId ID des Habits
+     * @return Map mit Datum als Schlüssel
+     */
     public Map<LocalDate, ProgressEntity> getProgressByDate(long habitId) {
         List<ProgressEntity> all = progressDao.getAllForHabit(habitId);
         Map<LocalDate, ProgressEntity> map = new HashMap<>();
@@ -105,6 +155,15 @@ public class HabitRepository {
         return map;
     }
 
+    /**
+     * Aktualisiert ein bestehendes Habit.
+     *
+     * @param id           ID des Habits
+     * @param title        neuer Titel
+     * @param targetPerDay neues Ziel
+     * @param iconRes      neues Icon
+     * @param color        neue Farbe
+     */
     public void updateHabit(long id, String title, int targetPerDay, int iconRes, String color) {
 
         HabitEntity entity = habitDao.getHabitById(id);

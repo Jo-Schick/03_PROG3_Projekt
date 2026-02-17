@@ -19,18 +19,43 @@ import java.util.List;
 
 import de.hsos.prog3.habity.data.entity.HabitEntity;
 
+/**
+ * DAO für Zugriffe auf die Tabelle habits.
+ */
 @Dao
 public interface HabitDao {
 
+    /**
+     * Fügt eine neue Gewohnheit ein.
+     *
+     * @param habit zu speichernde Gewohnheit
+     * @return generierte ID
+     */
     @Insert
     long insert(HabitEntity habit);
 
+    /**
+     * Aktualisiert eine bestehende Gewohnheit.
+     *
+     * @param habit aktualisierte Gewohnheit
+     */
     @Update
     void update(HabitEntity habit);
 
+    /**
+     * Lädt alle gespeicherten Gewohnheiten.
+     *
+     * @return Liste aller HabitEntity
+     */
     @Query("SELECT * FROM habits")
     List<HabitEntity> getAllHabits();
 
+    /**
+     * Lädt eine Gewohnheit anhand ihrer ID.
+     *
+     * @param id ID der Gewohnheit
+     * @return passende HabitEntity
+     */
     @Query("SELECT * FROM habits WHERE id = :id")
     HabitEntity getHabitById(long id);
 }

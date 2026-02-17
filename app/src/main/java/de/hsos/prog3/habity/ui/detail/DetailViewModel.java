@@ -23,6 +23,10 @@ import de.hsos.prog3.habity.data.entity.ProgressEntity;
 import de.hsos.prog3.habity.data.repository.HabitRepository;
 import de.hsos.prog3.habity.domain.Habit;
 
+/**
+ * ViewModel für die Detailansicht einer Gewohnheit.
+ * Lädt Habit und zugehörige Fortschrittsdaten.
+ */
 public class DetailViewModel extends ViewModel {
 
     private final HabitRepository repository;
@@ -33,6 +37,12 @@ public class DetailViewModel extends ViewModel {
 
     private final ExecutorService io = Executors.newSingleThreadExecutor();
 
+    /**
+     * Erstellt das ViewModel und lädt die Daten.
+     *
+     * @param repository Repository für Datenzugriff
+     * @param habitId    ID der Gewohnheit
+     */
     public DetailViewModel(HabitRepository repository, long habitId) {
         this.repository = repository;
         this.habitId = habitId;
@@ -47,6 +57,9 @@ public class DetailViewModel extends ViewModel {
         return progressMap;
     }
 
+    /**
+     * Lädt Habit und Fortschrittsdaten aus dem Repository.
+     */
     private void loadHabit() {
         io.execute(() -> {
             Habit h = repository.getHabitById(habitId);
@@ -57,6 +70,9 @@ public class DetailViewModel extends ViewModel {
         });
     }
 
+    /**
+     * Lädt die Daten erneut.
+     */
     public void reload() {
         loadHabit();
     }

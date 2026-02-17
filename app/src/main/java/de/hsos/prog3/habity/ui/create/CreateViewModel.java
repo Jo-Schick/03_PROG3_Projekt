@@ -20,6 +20,10 @@ import de.hsos.prog3.habity.data.repository.HabitRepository;
 import de.hsos.prog3.habity.domain.HabitColor;
 import de.hsos.prog3.habity.domain.HabitIcon;
 
+/**
+ * ViewModel für das Erstellen neuer Gewohnheiten.
+ * Verarbeitet Eingaben und speichert neue Habits.
+ */
 public class CreateViewModel extends ViewModel {
 
     private final HabitRepository repository;
@@ -39,6 +43,15 @@ public class CreateViewModel extends ViewModel {
         return errorMessage;
     }
 
+    /**
+     * Erstellt ein neues Habit nach Validierung
+     * der Eingabewerte.
+     *
+     * @param title        Titel der Gewohnheit
+     * @param targetPerDay Ziel pro Tag
+     * @param icon         gewähltes Icon
+     * @param color        gewählte Farbe
+     */
     public void createHabit(String title, int targetPerDay, HabitIcon icon, HabitColor color) {
 
         if (targetPerDay <= 0) {

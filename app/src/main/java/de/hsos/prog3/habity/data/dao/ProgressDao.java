@@ -20,18 +20,45 @@ import java.util.List;
 
 import de.hsos.prog3.habity.data.entity.ProgressEntity;
 
+/**
+ * DAO für Zugriffe auf die Tabelle habit_progress.
+ */
 @Dao
 public interface ProgressDao {
 
+    /**
+     * Fügt einen neuen Fortschrittseintrag ein.
+     *
+     * @param progress zu speichernder Fortschritt
+     * @return generierte ID
+     */
     @Insert
     long insert(ProgressEntity progress);
 
+    /**
+     * Aktualisiert einen bestehenden Fortschrittseintrag.
+     *
+     * @param progress aktualisierter Fortschritt
+     */
     @Update
     void update(ProgressEntity progress);
 
+    /**
+     * Lädt den Fortschritt einer Gewohnheit für ein bestimmtes Datum.
+     *
+     * @param habitId ID der Gewohnheit
+     * @param date Datum
+     * @return ProgressEntity für diesen Tag
+     */
     @Query("SELECT * FROM habit_progress WHERE habitId = :habitId AND date = :date")
     ProgressEntity getProgressForDay(long habitId, LocalDate date);
 
+    /**
+     * Lädt alle Fortschrittseinträge einer Gewohnheit.
+     *
+     * @param habitId ID der Gewohnheit
+     * @return Liste aller ProgressEntity
+     */
     @Query("SELECT * FROM habit_progress WHERE habitId = :habitId")
     List<ProgressEntity> getAllForHabit(long habitId);
 

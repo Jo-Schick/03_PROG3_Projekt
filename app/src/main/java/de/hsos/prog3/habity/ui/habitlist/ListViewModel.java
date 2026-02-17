@@ -26,6 +26,10 @@ import de.hsos.prog3.habity.data.repository.HabitRepository;
 import de.hsos.prog3.habity.data.repository.SettingsRepository;
 import de.hsos.prog3.habity.domain.Habit;
 
+/**
+ * ViewModel für die Listenansicht.
+ * Verwaltet Habits, Begrüßung und Toast-Nachrichten.
+ */
 public class ListViewModel extends ViewModel {
 
     private final HabitRepository habitRepository;
@@ -38,6 +42,12 @@ public class ListViewModel extends ViewModel {
 
     private final ExecutorService io = Executors.newSingleThreadExecutor();
 
+    /**
+     * Erstellt das ViewModel und lädt initial Daten.
+     *
+     * @param habitRepository    Zugriff auf Habit-Daten
+     * @param settingsRepository Zugriff auf Einstellungen
+     */
     public ListViewModel(HabitRepository habitRepository, SettingsRepository settingsRepository) {
         this.habitRepository = habitRepository;
         this.settingsRepository = settingsRepository;
@@ -60,6 +70,9 @@ public class ListViewModel extends ViewModel {
         return habits;
     }
 
+    /**
+     * Lädt den gespeicherten Namen aus den Einstellungen.
+     */
     private void loadName() {
 
         String savedName = settingsRepository.getName();
@@ -71,6 +84,11 @@ public class ListViewModel extends ViewModel {
         }
     }
 
+    /**
+     * Verarbeitet das Abhaken eines Habits.
+     *
+     * @param habitId ID des Habits
+     */
     public void onCheckHabit(long habitId) {
         io.execute(() -> {
 
@@ -102,6 +120,9 @@ public class ListViewModel extends ViewModel {
         });
     }
 
+    /**
+     * Lädt alle Habits und wandelt sie in UI-Modelle um.
+     */
     private void loadHabits() {
         io.execute(() -> {
 
@@ -122,12 +143,19 @@ public class ListViewModel extends ViewModel {
 
     }
 
+    /**
+     * Wird beim Zerstören des ViewModels aufgerufen.
+     * Entfernt registrierte Listener.
+     */
     @Override
     protected void onCleared() {
         super.onCleared();
         settingsRepository.unregisterListener();
     }
 
+    /**
+     * Lädt die Habits erneut.
+     */
     public void reload() {
         loadHabits();
     }

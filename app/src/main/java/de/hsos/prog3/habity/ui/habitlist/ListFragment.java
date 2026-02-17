@@ -18,8 +18,6 @@ import android.widget.ImageButton;
 import android.widget.TextView;
 import android.widget.Toast;
 
-import androidx.annotation.NonNull;
-import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.LinearLayoutManager;
@@ -29,23 +27,35 @@ import de.hsos.prog3.habity.R;
 import de.hsos.prog3.habity.ui.create.CreateFragment;
 import de.hsos.prog3.habity.ui.detail.DetailFragment;
 
+/**
+ * Fragment für die Listenansicht.
+ * Zeigt alle Habits und reagiert auf Nutzeraktionen.
+ */
 public class ListFragment extends Fragment {
 
     private ListAdapter adapter;
     private ListViewModel viewModel;
 
+    /**
+     * Erstellt die View, initialisiert RecyclerView,
+     * ViewModel und Observer.
+     *
+     * @param inflater           LayoutInflater zum Erzeugen der View
+     * @param container          übergeordneter ViewGroup-Container
+     * @param savedInstanceState gespeicherter Zustand
+     * @return erzeugte View
+     */
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
 
         View view = inflater.inflate(R.layout.fragment_list, container, false);
 
         TextView tvGreeting = view.findViewById(R.id.greeting);
-
         ImageButton btnAdd = view.findViewById(R.id.btn_add);
+        RecyclerView recyclerView = view.findViewById(R.id.rv_habits);
 
         btnAdd.setOnClickListener(v -> requireActivity().getSupportFragmentManager().beginTransaction().replace(R.id.fragment_container, new CreateFragment()).addToBackStack("create").commit());
 
-        RecyclerView recyclerView = view.findViewById(R.id.rv_habits);
         recyclerView.setLayoutManager(new LinearLayoutManager(requireContext()));
 
         adapter = new ListAdapter();
@@ -85,10 +95,13 @@ public class ListFragment extends Fragment {
         return view;
     }
 
+    /**
+     * Wird beim Zurückkehren zum Fragment aufgerufen
+     * und lädt die Daten neu.
+     */
     @Override
     public void onResume() {
         super.onResume();
         viewModel.reload();
     }
-
 }

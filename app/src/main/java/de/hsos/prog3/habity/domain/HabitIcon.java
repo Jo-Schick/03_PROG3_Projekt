@@ -12,8 +12,10 @@ package de.hsos.prog3.habity.domain;
 
 import de.hsos.prog3.habity.R;
 
+/**
+ * Definiert die verfügbaren Icons für ein Habit.
+ */
 public enum HabitIcon {
-
     BLANK(R.drawable.ic_habit_blank),
     BIKE(R.drawable.ic_habit_bike),
     CLEANING(R.drawable.ic_habit_cleaning),
@@ -33,6 +35,12 @@ public enum HabitIcon {
         this.resId = resId;
     }
 
+    /**
+     * Gibt das passende Icon anhand der Resource-ID zurück.
+     *
+     * @param resId Resource-ID des Icons
+     * @return passende HabitIcon
+     */
     public static HabitIcon fromRes(int resId) {
         for (HabitIcon icon : values()) {
             if (icon.resId == resId) {

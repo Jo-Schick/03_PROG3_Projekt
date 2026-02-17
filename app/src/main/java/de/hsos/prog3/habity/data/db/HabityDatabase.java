@@ -20,12 +20,26 @@ import de.hsos.prog3.habity.data.dao.ProgressDao;
 import de.hsos.prog3.habity.data.entity.HabitEntity;
 import de.hsos.prog3.habity.data.entity.ProgressEntity;
 
+/**
+ * Room-Datenbank der App.
+ * Enthält die Tabellen für Habits und Fortschritte.
+ */
 @TypeConverters({DateConverter.class})
 @Database(entities = {HabitEntity.class, ProgressEntity.class}, version = 1, exportSchema = false)
 public abstract class HabityDatabase extends RoomDatabase {
 
+    /**
+     * Liefert das DAO für Gewohnheiten.
+     *
+     * @return HabitDao
+     */
     public abstract HabitDao habitDao();
 
+    /**
+     * Liefert das DAO für Fortschritte.
+     *
+     * @return ProgressDao
+     */
     public abstract ProgressDao progressDao();
 
 }

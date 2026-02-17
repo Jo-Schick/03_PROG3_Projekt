@@ -17,14 +17,25 @@ import androidx.core.os.LocaleListCompat;
 
 import de.hsos.prog3.habity.data.repository.SettingsRepository;
 
+/**
+ * Application-Klasse der App.
+ * Wendet beim Start gespeicherte Einstellungen an.
+ */
 public class HabityApplication extends Application {
 
+    /**
+     * Wird beim Start der App aufgerufen.
+     */
     @Override
     public void onCreate() {
         super.onCreate();
         applySavedSettings();
     }
 
+    /**
+     * Lädt gespeicherte Theme- und Spracheinstellungen
+     * und wendet sie an.
+     */
     private void applySavedSettings() {
 
         SettingsRepository repository = new SettingsRepository(this);

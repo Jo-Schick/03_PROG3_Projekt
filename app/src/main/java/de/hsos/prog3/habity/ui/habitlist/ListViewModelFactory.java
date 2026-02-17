@@ -20,6 +20,9 @@ import de.hsos.prog3.habity.data.db.HabityDatabaseProvider;
 import de.hsos.prog3.habity.data.repository.HabitRepository;
 import de.hsos.prog3.habity.data.repository.SettingsRepository;
 
+/**
+ * Factory zum Erstellen eines ListViewModel.
+ */
 public class ListViewModelFactory implements ViewModelProvider.Factory {
 
     private final Context appContext;
@@ -28,6 +31,12 @@ public class ListViewModelFactory implements ViewModelProvider.Factory {
         this.appContext = context.getApplicationContext();
     }
 
+    /**
+     * Erstellt ein neues ListViewModel mit Repository-Instanzen.
+     *
+     * @param modelClass Klasse des gewünschten ViewModels
+     * @return neues ListViewModel
+     */
     @Override
     public <T extends ViewModel> T create(Class<T> modelClass) {
 
