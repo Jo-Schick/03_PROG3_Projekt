@@ -30,7 +30,6 @@ public class DetailViewModel extends ViewModel {
 
     private final MutableLiveData<Habit> habit = new MutableLiveData<>();
     private final MutableLiveData<Map<LocalDate, ProgressEntity>> progressMap = new MutableLiveData<>();
-    private final MutableLiveData<String> toastMessage = new MutableLiveData<>();
 
     private final ExecutorService io = Executors.newSingleThreadExecutor();
 
