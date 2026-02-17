@@ -124,6 +124,11 @@ class HabitViewHolder extends RecyclerView.ViewHolder {
 
         grid.removeAllViews();
 
+        if (grid.getWidth() == 0) {
+            grid.post(() -> fillGrid(ui));
+            return;
+        }
+
         int availableWidth = grid.getWidth();
 
         int cellSize = UiUtil.dp(itemView.getContext(), 12);
