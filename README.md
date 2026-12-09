@@ -1,5 +1,8 @@
 # Habity – Habit Tracker für Android
 
+> **Modul:** Programmierung 3 · **Dozent/in:** Plitzner · **Semester:** WiSe 24/25 (3. Semester) · Medieninformatik, Hochschule Osnabrück
+
+
 Habity ist eine Android-Anwendung zur Verwaltung und Visualisierung von Gewohnheiten.  
 Die App wurde im Rahmen des Moduls **Programmierung 3 (MI)** an der Hochschule Osnabrück entwickelt.
 
